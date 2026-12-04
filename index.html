@@ -6085,14 +6085,14 @@ body{padding-bottom:76px}
 body .nav{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:8px!important}
 body .brand{margin-right:auto!important}
 #kmTopActions{display:none!important}
-#kmBottomNav{display:grid!important;grid-template-columns:1fr!important;position:fixed!important;left:auto!important;right:18px!important;bottom:18px!important;width:64px!important;height:64px!important;padding:6px!important;border:1px solid #dce8df!important;border-radius:50%!important;background:#fff!important;box-shadow:0 5px 22px #173f3230!important;z-index:99990!important}
-#kmBottomNav button[data-km-main-nav="home"],#kmBottomNav button[data-km-main-nav="jobs"]{display:none!important}
-#kmBottomNav button[data-km-main-nav="login"]{width:100%!important;height:100%!important;border-radius:50%!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:0!important;color:#176b51!important}
-#kmBottomNav button[data-km-main-nav="login"] .km-bnav-icon{font-size:26px!important}
-#kmBottomNav button[data-km-main-nav="login"] span:last-child{display:none!important}
+#kmBottomNav{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;position:fixed!important;left:0!important;right:0!important;bottom:0!important;width:100%!important;height:auto!important;min-height:62px!important;padding:7px max(12px,env(safe-area-inset-right)) calc(7px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))!important;border:0!important;border-top:1px solid #dce8df!important;border-radius:0!important;background:#fff!important;box-shadow:0 -5px 20px #173f3212!important;z-index:99990!important}
+#kmBottomNav button[data-km-main-nav="home"],#kmBottomNav button[data-km-main-nav="jobs"],#kmBottomNav button[data-km-main-nav="login"]{display:flex!important;width:auto!important;height:auto!important;min-height:46px!important;border-radius:10px!important;align-items:center!important;justify-content:center!important;gap:3px!important;color:#52675b!important}
+#kmBottomNav button .km-bnav-icon{font-size:22px!important;line-height:1.2!important}
+#kmBottomNav button span:last-child{display:block!important;font-size:11px!important}
+#kmBottomNav button[aria-current="page"]{color:#176b51!important}
 #kmLoginChoice{display:none!important}
 #kmLoginChoice.is-open{display:flex!important}
-body{padding-bottom:0!important}
+body{padding-bottom:80px!important}
 .km-settings-panel{left:12px!important;right:auto!important;top:68px!important;z-index:100000!important;width:min(360px,calc(100vw - 24px))!important;max-height:calc(100dvh - 82px)!important}
 #kmSettingsBackdrop{z-index:99999!important}
 @media(max-width:600px){body .nav{padding:10px 12px!important}.brand{font-size:22px!important}}

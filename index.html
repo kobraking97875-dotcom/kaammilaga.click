@@ -750,8 +750,11 @@ body.km-dark .km-candidate-safety strong,body.km-dark .km-candidate-safety p{col
 <button type="button" class="km-settings-item" data-km-action="email"><span class="km-symbol">✉️</span> Email Alerts <span class="km-right">›</span></button>
 
 <div class="km-settings-section">ACCOUNT & HIRING</div>
+<button class="km-settings-item" type="button" data-open="loginModal"><span class="km-symbol">👤</span> User Login <span class="km-right">›</span></button>
+<button class="km-settings-item" type="button" data-open="ownerLoginModal" id="ownerLoginBtn"><span class="km-symbol">🛡️</span> Admin Login <span class="km-right">›</span></button>
 
-<button class="km-settings-item" type="button" data-open="ownerLoginModal" id="ownerLoginBtn"><span class="km-symbol">🛡️</span> Owner Login <span class="km-right">›</span></button>
+<!-- legacy owner login item is removed below -->
+
 <button class="km-settings-item" type="button" data-open="jobModal"><span class="km-symbol">➕</span> Post a Job <span class="km-right">›</span></button>
 <button class="km-settings-item" type="button" data-open="urgentModal"><span class="km-symbol">👷</span> Need Workers Urgently <span class="km-right">›</span></button>
 <div class="km-settings-section">HELP & INFORMATION</div>
@@ -768,6 +771,7 @@ body.km-dark .km-candidate-safety strong,body.km-dark .km-candidate-safety p{col
 </aside>
 
 <header><div class="nav">
+<button type="button" id="kmThreeDotMenu" aria-label="Open website menu" aria-expanded="false" aria-controls="kmSettingsPanel">⋮</button>
 <div class="brand">Kaam<span>Milega</span><small class="brand-sub">Jobs • Workers • Opportunities</small></div>
 <div class="navlinks" id="kmTopActions"><button class="km-nav-jobs" style="border:0;background:transparent;cursor:pointer" data-open="jobModal">Employer · Post job</button>
 <button class="km-top-action" type="button" data-open="loginModal" id="authNavBtn">👤 <span>Candidate Login</span></button>
@@ -6007,7 +6011,7 @@ body{padding-bottom:76px}
 <nav id="kmBottomNav" aria-label="Main navigation">
   <button type="button" data-km-main-nav="home" aria-current="page"><span class="km-bnav-icon">⌂</span><span>Home</span></button>
   <button type="button" data-km-main-nav="jobs"><span class="km-bnav-icon">▤</span><span>Apply Jobs</span></button>
-  <button type="button" data-km-main-nav="login"><span class="km-bnav-icon">♙</span><span>Login</span></button>
+  <button type="button" data-km-main-nav="login" aria-label="Login" title="Login"><span class="km-bnav-icon" aria-hidden="true">👤</span><span>Login</span></button>
 </nav>
 <div id="kmLoginChoice" role="dialog" aria-modal="true" aria-labelledby="kmLoginChoiceTitle">
   <div class="km-login-choice-card">
@@ -6074,6 +6078,25 @@ body{padding-bottom:76px}
 })();
 </script>
 
+
+<style id="km-clean-original-layout">
+/* Keep the original KaamMilega page as the main view. Put extra actions in the top-left menu. */
+#kmThreeDotMenu{display:grid!important;place-items:center;width:38px;height:42px;flex:0 0 38px;margin:0 10px 0 0;border:0;border-radius:9px;background:transparent;color:inherit;font-size:30px;line-height:1;cursor:pointer}
+body .nav{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:8px!important}
+body .brand{margin-right:auto!important}
+#kmTopActions{display:none!important}
+#kmBottomNav{display:grid!important;grid-template-columns:1fr!important;position:fixed!important;left:auto!important;right:18px!important;bottom:18px!important;width:64px!important;height:64px!important;padding:6px!important;border:1px solid #dce8df!important;border-radius:50%!important;background:#fff!important;box-shadow:0 5px 22px #173f3230!important;z-index:99990!important}
+#kmBottomNav button[data-km-main-nav="home"],#kmBottomNav button[data-km-main-nav="jobs"]{display:none!important}
+#kmBottomNav button[data-km-main-nav="login"]{width:100%!important;height:100%!important;border-radius:50%!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:0!important;color:#176b51!important}
+#kmBottomNav button[data-km-main-nav="login"] .km-bnav-icon{font-size:26px!important}
+#kmBottomNav button[data-km-main-nav="login"] span:last-child{display:none!important}
+#kmLoginChoice{display:none!important}
+#kmLoginChoice.is-open{display:flex!important}
+body{padding-bottom:0!important}
+.km-settings-panel{left:12px!important;right:auto!important;top:68px!important;z-index:100000!important;width:min(360px,calc(100vw - 24px))!important;max-height:calc(100dvh - 82px)!important}
+#kmSettingsBackdrop{z-index:99999!important}
+@media(max-width:600px){body .nav{padding:10px 12px!important}.brand{font-size:22px!important}}
+</style>
 </body>
 </html>
 <!-- Targeted fixes: only the buttons/errors reported by the owner -->
